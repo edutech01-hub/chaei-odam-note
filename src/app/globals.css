@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f48fb1;
+  --foreground: #f9e4ef;
+  --gold: #f5c842;
+  --rose: #e8457a;
+  --deep-rose: #c2185b;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
+}
+
+/* Queen shimmer background */
+.queen-bg {
+  background: radial-gradient(ellipse at top, #fce4ec 0%, #f8bbd0 30%, #f48fb1 65%, #f06292 100%);
+  min-height: 100vh;
+}
+
+/* Gold shimmer text */
+.gold-text {
+  background: linear-gradient(135deg, #f5c842 0%, #ffeaa0 30%, #e8a020 60%, #f5c842 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: goldShimmer 3s linear infinite;
+}
+
+@keyframes goldShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Floating gems */
+@keyframes floatGem {
+  0% { transform: translateY(0px) rotate(0deg) scale(1); opacity: 0.6; }
+  33% { transform: translateY(-15px) rotate(120deg) scale(1.1); opacity: 1; }
+  66% { transform: translateY(-8px) rotate(240deg) scale(0.95); opacity: 0.8; }
+  100% { transform: translateY(0px) rotate(360deg) scale(1); opacity: 0.6; }
+}
+
+.gem-float {
+  animation: floatGem ease-in-out infinite;
+}
+
+/* Crown bounce */
+@keyframes crownBounce {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-8px) rotate(3deg); }
+}
+
+.crown-bounce {
+  animation: crownBounce 2s ease-in-out infinite;
+}
+
+/* Sparkle pulse */
+@keyframes sparklePulse {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  25% { transform: scale(1.4) rotate(15deg); opacity: 0.8; }
+  50% { transform: scale(0.8) rotate(-10deg); opacity: 0.6; }
+  75% { transform: scale(1.2) rotate(20deg); opacity: 0.9; }
+}
+
+.sparkle-pulse {
+  animation: sparklePulse 1.8s ease-in-out infinite;
+}
+
+/* Nail shine */
+@keyframes nailShine {
+  0% { opacity: 0.3; transform: translateX(-100%) skewX(-20deg); }
+  50% { opacity: 0.8; }
+  100% { opacity: 0; transform: translateX(200%) skewX(-20deg); }
+}
+
+.nail-shine {
+  animation: nailShine 3s ease-in-out infinite;
+}
+
+/* Fade in */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+/* Royal card border glow */
+@keyframes borderGlow {
+  0%, 100% { box-shadow: 0 0 15px rgba(245, 200, 66, 0.3), inset 0 0 15px rgba(245, 200, 66, 0.05); }
+  50% { box-shadow: 0 0 30px rgba(245, 200, 66, 0.6), inset 0 0 30px rgba(245, 200, 66, 0.1); }
+}
+
+.royal-glow {
+  animation: borderGlow 3s ease-in-out infinite;
+}
+
+/* Glitter particles */
+@keyframes glitter {
+  0% { transform: scale(0) rotate(0deg); opacity: 0; }
+  50% { transform: scale(1) rotate(180deg); opacity: 1; }
+  100% { transform: scale(0) rotate(360deg); opacity: 0; }
+}
+
+.glitter {
+  animation: glitter ease-in-out infinite;
+}
